@@ -49,6 +49,13 @@ class TestUserRelatedWithPrefix(Model):
     )
 
 
+class TestNullableRelated(Model):
+    plain = models.ForeignKey("TestModel", null=True, on_delete=models.SET_NULL)
+    prefixed = models.ForeignKey(
+        "TestModelWithPrefix", null=True, on_delete=models.SET_NULL
+    )
+
+
 class FirstSubClass(TestModel):
     pass
 
