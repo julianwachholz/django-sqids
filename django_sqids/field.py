@@ -111,6 +111,8 @@ class SqidsField(CharField):
         return decoded_values[0]
 
     def from_db_value(self, value, expression, connection, *args):
+        if value is None:
+            return None
         # Prepend the prefix when encoding for display
         encoded_value = self.sqids_instance.encode([value])
         return f"{self.prefix}{encoded_value}" if encoded_value is not None else None

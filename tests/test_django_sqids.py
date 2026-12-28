@@ -272,6 +272,22 @@ def test_related_queries():
     assert TestUser.objects.filter(related__sqid=r.sqid).first() == u
 
 
+@pytest.mark.parametrize("relation", ["plain", "prefixed"])
+def test_can_get_values_through_nullable_relation(relation):
+    # https://github.com/julianwachholz/django-sqids/issues/12
+    from tests.test_app.models import TestNullableRelated
+
+    related_model = TestNullableRelated._meta.get_field(relation).related_model
+    target = related_model.objects.create()
+    TestNullableRelated.objects.create()
+    TestNullableRelated.objects.create(**{relation: target})
+
+    values = TestNullableRelated.objects.order_by("id").values_list(
+        f"{relation}__sqid", flat=True
+    )
+    assert list(values) == [None, target.sqid]
+
+
 def test_using_pk_as_real_field_name():
     # https://github.com/ericls/django-sqids/issues/31
     from tests.test_app.models import ModelUsingPKAsRealFieldName
