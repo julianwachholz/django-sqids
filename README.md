@@ -26,7 +26,7 @@ The project was forked from [django-hashids](https://github.com/ericls/django-ha
 pip install django-sqids
 ```
 
-`django-sqids` is tested with Django 3.2, 4.2, 5.0 and Python 3.8 - 3.12.
+`django-sqids` is tested with Django 4.2, 5.1, 5.2, 6.0, 6.1 and Python 3.8 - 3.14.
 
 # Usage
 
