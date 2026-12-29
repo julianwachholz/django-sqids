@@ -404,6 +404,39 @@ def test_prefix_does_not_affect_filtering():
     }, "Filtering by sqid with prefix should return correct instances"
 
 
+@pytest.mark.parametrize("relation", ["plain", "prefixed"])
+def test_unknown_sqid_does_not_match_an_empty_relation(relation):
+    from tests.test_app.models import TestNullableRelated
+
+    related_model = TestNullableRelated._meta.get_field(relation).related_model
+    target = related_model.objects.create()
+    empty = TestNullableRelated.objects.create()
+    linked = TestNullableRelated.objects.create(**{relation: target})
+    exact, in_ = f"{relation}__sqid", f"{relation}__sqid__in"
+    objects = TestNullableRelated.objects.order_by("id")
+
+    assert list(objects.filter(**{exact: "?"})) == []
+    assert list(objects.filter(**{in_: ["?"]})) == []
+    assert list(objects.filter(**{in_: ["?", target.sqid]})) == [linked]
+    assert list(objects.exclude(**{exact: "?"})) == [empty, linked]
+    assert list(objects.exclude(**{in_: ["?"]})) == [empty, linked]
+    assert list(objects.exclude(**{in_: ["?", target.sqid]})) == [empty]
+
+
+@pytest.mark.parametrize("relation", ["plain", "prefixed"])
+def test_none_matches_an_empty_relation(relation):
+    from tests.test_app.models import TestNullableRelated
+
+    related_model = TestNullableRelated._meta.get_field(relation).related_model
+    target = related_model.objects.create()
+    empty = TestNullableRelated.objects.create()
+    linked = TestNullableRelated.objects.create(**{relation: target})
+    objects = TestNullableRelated.objects
+
+    assert list(objects.filter(**{f"{relation}__sqid": None})) == [empty]
+    assert list(objects.exclude(**{f"{relation}__sqid": None})) == [linked]
+
+
 def test_prefix_with_exact_lookup():
     from tests.test_app.models import TestModelWithPrefix
 

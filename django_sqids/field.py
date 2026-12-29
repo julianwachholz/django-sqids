@@ -8,6 +8,7 @@ from sqids import Sqids
 from sqids.constants import DEFAULT_ALPHABET, DEFAULT_MIN_LENGTH
 
 from .exceptions import ConfigError, RealFieldDoesNotExistError
+from .lookups import SqidsExact, SqidsIn
 
 
 def shuffle_alphabet(seed, alphabet=None):
@@ -173,3 +174,7 @@ class SqidsField(CharField):
     def get_lookups(cls):
         all_lookups = super().get_lookups()
         return {k: all_lookups[k] for k in cls.allowed_lookups}
+
+
+SqidsField.register_lookup(SqidsExact)
+SqidsField.register_lookup(SqidsIn)
