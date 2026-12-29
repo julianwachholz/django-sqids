@@ -26,7 +26,7 @@ The project was forked from [django-hashids](https://github.com/ericls/django-ha
 pip install django-sqids
 ```
 
-`django-sqids` is tested with Django 4.2, 5.1, 5.2, 6.0, 6.1 and Python 3.8 - 3.14.
+`django-sqids` is tested with Django 4.2, 5.2, 6.0, 6.1 and Python 3.8 - 3.15.
 
 # Usage
 
@@ -119,7 +119,7 @@ Some common Model arguments such as `verbose_name` are also supported.
 ## Where did the Salt go?
 
 When the Hashids project transitioned to Sqids, [Sqids removed the "salt" parameter](https://sqids.org/faq#salt) to prevent the appearance that
-it provides security or safety. In Sqids, the order of the alphabet affects the generated sqids. `django_sqids` provides a useful `shuffle_alphabet` 
+it provides security or safety. In Sqids, the order of the alphabet affects the generated sqids. `django_sqids` provides a useful `shuffle_alphabet`
 function that helps reintroduce the same idea as the "salt" parameter by shuffling the alphabet. This can be used to generate a unique alphabet for each
 instance of `SqidsField` to prevent the same id from generating the same sqid across different instances of `SqidsField`.
 

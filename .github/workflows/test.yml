@@ -14,29 +14,27 @@ jobs:
     strategy:
       max-parallel: 4
       matrix:
-        python-version: ["3.8", "3.9", "3.10", "3.11", "3.12", "3.13"]
-        django-version: ["4.2.23", "5.1.11", "5.2.4"]
-        exclude:
-          - python-version: "3.8"
-            django-version: "5.1.11"
-          - python-version: "3.9"
-            django-version: "5.1.11"
-          - python-version: "3.8"
-            django-version: "5.2.4"
-          - python-version: "3.9"
-            django-version: "5.2.4"
+        python-version: ["3.12", "3.13", "3.14"]
+        django-version: ["5.2.20", "6.0.11", "6.1.4"]
         include:
+          # Django 4.2 is EOL but still supported by this package
+          - python-version: "3.8"
+            django-version: "4.2.30"
+          - python-version: "3.9"
+            django-version: "4.2.30"
+          - python-version: "3.10"
+            django-version: "4.2.30"
+          - python-version: "3.11"
+            django-version: "4.2.30"
           - python-version: "3.12"
-            django-version: "6.0.11"
-          - python-version: "3.12"
-            django-version: "6.1.4"
-          - python-version: "3.13"
-            django-version: "6.0.11"
-          - python-version: "3.13"
-            django-version: "6.1.4"
-          - python-version: "3.14"
-            django-version: "6.0.11"
-          - python-version: "3.14"
+            django-version: "4.2.30"
+          # Django 5.2 also supports older Python versions
+          - python-version: "3.10"
+            django-version: "5.2.20"
+          - python-version: "3.11"
+            django-version: "5.2.20"
+          # Python 3.15 is only supported by Django 6.1
+          - python-version: "3.15"
             django-version: "6.1.4"
     steps:
       - uses: actions/checkout@v4
