@@ -9,6 +9,8 @@ UNKNOWN = object()
 
 class SqidsExact(Exact):
     def get_prep_lookup(self):
+        if self.rhs is None:
+            return None
         value = super().get_prep_lookup()
         return UNKNOWN if value is None else value
 

@@ -407,6 +407,20 @@ def test_unknown_sqid_does_not_match_an_empty_relation(relation):
     assert list(objects.exclude(**{in_: ["?", target.sqid]})) == [empty]
 
 
+@pytest.mark.parametrize("relation", ["plain", "prefixed"])
+def test_none_matches_an_empty_relation(relation):
+    from tests.test_app.models import TestNullableRelated
+
+    related_model = TestNullableRelated._meta.get_field(relation).related_model
+    target = related_model.objects.create()
+    empty = TestNullableRelated.objects.create()
+    linked = TestNullableRelated.objects.create(**{relation: target})
+    objects = TestNullableRelated.objects
+
+    assert list(objects.filter(**{f"{relation}__sqid": None})) == [empty]
+    assert list(objects.exclude(**{f"{relation}__sqid": None})) == [linked]
+
+
 def test_prefix_with_exact_lookup():
     from tests.test_app.models import TestModelWithPrefix
 
